@@ -26,7 +26,7 @@ This is where things get interesting. You can have as many profile files as you 
   * `rclick`: Right click
   * `space`: Spacebar
 
-Support for other key will be added later. If you have a Dvorak, AZERTY or other uncommon keyboard layout, fill in keys as if you have a keyboard with US layout.
+Support for other keys will be added later. If you have a Dvorak, AZERTY or other uncommon keyboard layout, fill in keys as if you have a keyboard with US layout.
 * `locx`: Tap location on the X axis. Left side of screen has value 0. Right side has highest value.
 * `locy`: Tap location on the Y axis. Top side of screen has value 0. Bottom side has highest value.
 ### `[fjoystick]` section:
