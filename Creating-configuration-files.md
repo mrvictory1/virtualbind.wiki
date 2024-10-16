@@ -15,7 +15,7 @@ This is where things get interesting. You can have as many profile files as you 
 ### `[profile]` section: 
 * `capturemouse`: 1 to enable, 0 to disable. If you are going to play a game that needs you to pan the camera or viewport, enable this. 
 ### `[button]` section:
-* `key`: A letter, a number or one of the below:
+* `key`: A letter, a number a modifier key or a punctiation mark. Supported modifier keys:
   * `lshift`: Left shift
   * `rshift`: Right shift
   * `lctrl`: Left control
@@ -26,7 +26,18 @@ This is where things get interesting. You can have as many profile files as you 
   * `rclick`: Right click
   * `space`: Spacebar
 
-Support for other keys will be added later. If you have a Dvorak, AZERTY or other uncommon keyboard layout, fill in keys as if you have a keyboard with US layout.
+Supported punctuation marks: 
+  * `.`: Period
+  * `,`: Comma
+  * `;`: Semicolon
+  * `/`: Slash
+  * `\`: Backslash
+  * `[` and `]`: Square bracket
+  * `*`: Apostrophe
+  * `-`: Minus
+  * `=`: Equals
+
+If you want to use a punctuation mark as a keybind, use the punc. mark *itself* instead of its name. If you have a Dvorak, AZERTY or other uncommon keyboard layout, fill in keys as if you have a keyboard with US layout.
 * `locx`: Tap location on the X axis. Left side of screen has value 0. Right side has highest value.
 * `locy`: Tap location on the Y axis. Top side of screen has value 0. Bottom side has highest value.
 ### `[fjoystick]` section:
