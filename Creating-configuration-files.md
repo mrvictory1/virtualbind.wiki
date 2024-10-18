@@ -1,7 +1,7 @@
 ## About configuration files
 Configuration files for virtualbind follow an [.INI](https://en.wikipedia.org/wiki/INI_file)-like format. You should first specify a section such as `[init]` and then use key=value pairs such as `xlength=1600`. White space before or after the equal sign is not allowed. All configuration files should reside on `/etc/virtualbind/`. You may refer to files in example-conf directory for guidance.
 ## Creating base configuration file
-This file supports only 1 section: `[init]`. You are expected to write 4 key=value pairs. The file name must be `virtualbind.conf`.
+This file supports only 1 section: `[init]`. `xlength` and `ylength` should be filled in, `mouse` and `keyboard` may be omitted. If they are missing, virtualbind will try to find the correct file.
 * `keyboard`: The event file for your keyboard ie. `/dev/input/event6` or `/dev/input/by-id/usb-0461_HP_USB_Multimedia_Keyboard-event-kbd`.
 * `mouse` The event file for your mouse.
 * `xlength`: The vertical resolution of the virtual touchscreen to be created ie. `1600`.
@@ -15,33 +15,43 @@ This is where things get interesting. You can have as many profile files as you 
 ### `[profile]` section: 
 * `capturemouse`: 1 to enable, 0 to disable. If you are going to play a game that needs you to pan the camera or viewport, enable this. 
 ### `[button]` section:
-* `key`: A letter, a number a modifier key or a punctiation mark. Supported modifier keys:
-  * `lshift`: Left shift
-  * `rshift`: Right shift
-  * `lctrl`: Left control
-  * `rctrl`: Right control
-  * `lalt`: Left alt
-  * `ralt`: Right alt
-  * `lclick`: Left click
-  * `rclick`: Right click
-  * `space`: Spacebar
+* `key`: A letter, a number a modifier key or a punctiation mark. 
+
+Supported modifier keys:
+   * `lshift`: Left shift
+   * `rshift`: Right shift
+   * `lctrl`: Left control
+   * `rctrl`: Right control
+   * `lalt`: Left alt
+   * `ralt`: Right alt
+   * `lclick`: Left click
+   * `rclick`: Right click
+   * `mclick`: Middle click
+   * `space`: Spacebar
+   * `esc`: Escape
+   * `f1` to `f12`
+   * `backspace`
+   * `enter`
+   * `tab`
+   * `up`/`down`/`left`/`right`: Arrow keys
 
 Supported punctuation marks: 
-  * `.`: Period
-  * `,`: Comma
-  * `;`: Semicolon
-  * `/`: Slash
-  * `\`: Backslash
-  * `[` and `]`: Square bracket
-  * `*`: Apostrophe
-  * `-`: Minus
-  * `=`: Equals
+   * `.`: Period
+   * `,`: Comma
+   * `;`: Semicolon
+   * `/`: Slash
+   * `\`: Backslash
+   * `[` and `]`: Square bracket
+   * `*`: Apostrophe
+   * `-`: Minus
+   * `=`: Equals
+   * `"`: Grave
 
 If you want to use a punctuation mark as a keybind, use the punc. mark *itself* instead of its name. If you have a Dvorak, AZERTY or other uncommon keyboard layout, fill in keys as if you have a keyboard with US layout.
 * `locx`: Tap location on the X axis. Left side of screen has value 0. Right side has highest value.
 * `locy`: Tap location on the Y axis. Top side of screen has value 0. Bottom side has highest value.
 ### `[fjoystick]` section:
-* `key`: 4 keys seperated by commas ie. `w,a,s,d`. 
+* `key`: 4 keys seperated by spaces ie. `w a s d`. 
 * `locx` and `locy`: Same as `button`.
 * `offset`: Determines how much the finger should move away from values in `locx` and `locy` ie. `60`. 
 
